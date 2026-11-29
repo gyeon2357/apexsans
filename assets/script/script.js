@@ -3275,7 +3275,7 @@ function initDesignerOverlay() {
   const panel = overlay ? overlay.querySelector(".designers__panel") : null;
   if (!overlay || !closeBtn) return;
 
-  const HASHES = ["font-designer", "site-designer", "designers"];
+  const HASHES = ["font-designer", "designers"];
   const CLOSE_MS = 260;
   let opener = null;
   let pushed = false;
