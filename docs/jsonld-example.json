@@ -69,19 +69,19 @@
         {
           "@type": "PropertyValue",
           "name": "Hangul syllables",
-          "value": 2280,
+          "value": 2934,
           "unitText": "glyphs"
         },
         {
           "@type": "PropertyValue",
-          "name": "Basic Latin",
-          "value": 139,
+          "name": "Latin",
+          "value": 258,
           "unitText": "glyphs"
         },
         {
           "@type": "PropertyValue",
           "name": "Symbols",
-          "value": 939,
+          "value": 789,
           "unitText": "glyphs"
         },
         {
