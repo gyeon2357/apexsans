@@ -35,7 +35,10 @@ function syncHeaderHeight() {
   if (!header) return;
   const h = header.getBoundingClientRect().height;
   if (h > 0) {
-    document.documentElement.style.setProperty("--header-h", `${Math.floor(h)}px`);
+    const root = document.documentElement.style;
+    root.setProperty("--header-h", `${Math.floor(h)}px`);
+    // 헤더 안 버튼은 상태 표시줄 아래 끝과 헤더 아래 선(1px) 사이의 실제 가운데에 둔다.
+    root.setProperty("--header-mid", `calc(env(safe-area-inset-top) + (${h}px - env(safe-area-inset-top) - 1px) / 2)`);
   }
 }
 syncHeaderHeight();
