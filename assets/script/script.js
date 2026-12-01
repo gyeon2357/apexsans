@@ -138,6 +138,8 @@ function makeLenis() {
     respectReducedMotion: !LENIS_ON_REDUCED_MOTION,
     orientation: "vertical",
     gestureOrientation: "vertical",
+    // 굿즈 캐러셀을 가로로 넘기는 동안에만 Lenis를 쉬게 한다(세로 스크롤은 계속 Lenis가 맡는다).
+    prevent: (node) => !!(node && node.hasAttribute && node.hasAttribute("data-swipe-x")),
   });
 
   instance.on("scroll", function () {
@@ -4060,6 +4062,7 @@ function initUseCasesCarousel() {
           render();
           return;
         }
+        swipeTarget.setAttribute("data-swipe-x", "");
       }
       if (e.cancelable) e.preventDefault();
       const percent = (dx / row.clientWidth) * 100;
@@ -4068,7 +4071,20 @@ function initUseCasesCarousel() {
     { passive: false }
   );
 
+  // Lenis의 touchend가 이 표시를 본 뒤에 지운다(먼저 지우면 가로 스와이프가 세로 관성으로 번진다).
+  const releaseSwipe = () => {
+    window.setTimeout(() => swipeTarget.removeAttribute("data-swipe-x"), 0);
+  };
+  swipeTarget.addEventListener("touchcancel", () => {
+    releaseSwipe();
+    if (!touching) return;
+    touching = false;
+    row.style.transition = "";
+    render();
+  });
+
   swipeTarget.addEventListener("touchend", (e) => {
+    releaseSwipe();
     if (!touching) return;
     touching = false;
     row.style.transition = "";
